@@ -27,14 +27,12 @@ int main() {
             } else {
                 can_error_count[1]++;
             }
+            can_status[0] = (can_error_count[0] > 50);
+            can_status[1] = (can_error_count[1] > 50);
+
+            // 送信
+            comms.send(can_status);
         }
-
-        can_status[0] = (can_error_count[0] > 50);
-        can_status[1] = (can_error_count[1] > 50);
-
-        // 送信
-        comms.send(can_status);
-        ThisThread::sleep_for(100ms);
 
         // // 受信
         // bool received_status[2];
