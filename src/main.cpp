@@ -36,14 +36,8 @@ int main() {
             }
             can_status[0] = (can_error_count[0] > 300);
             can_status[1] = (can_error_count[1] > 300);
-
-            // 送信
-            send_counter++;
-        }
-        if (send_counter >= 100) { // 10Hz
-            send_counter = 0;
             comms.send(can_status);
-            printf("sended\n");
+            // printf("sended\n");
         }
             // comms.send(can_status);
         // // 受信
