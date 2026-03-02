@@ -34,8 +34,8 @@ int main() {
             } else {
                 can_error_count[1]++;
             }
-            can_status[0] = (can_error_count[0] > 300);
-            can_status[1] = (can_error_count[1] > 300);
+            can_status[0] = (can_error_count[0] > 2000);
+            can_status[1] = (can_error_count[1] > 2000);
             comms.send(can_status);
             // printf("sended\n");
         }
